@@ -126,6 +126,8 @@ Each day's README lists anything else it needs.
 
 A slower, weekly series on X working through the mathematics under these tools: proofs, linear algebra, ODEs, PDEs and numerical analysis. Where a build uses an idea (the singular stiffness matrix on Day 9, eigenvalues on Day 24, least squares on Day 29), the maths posts pick it up.
 
+One can check the side quest notes, code practice, [here](Mathematics_Series)
+
 ## Feedback
 
 If you spot an error in a hand calc, a model set-up or the code, please open an issue or reply on X. Corrections get credited in the day's README.
