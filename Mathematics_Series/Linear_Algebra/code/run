@@ -18,12 +18,13 @@ if [[ ! -f "$source_file" ]]; then
     exit 1
 fi
 
-source_dir="$(dirname -- "$source_file")"
+build_dir="$(dirname -- "$source_file")/build"
+mkdir -p "$build_dir"
 source_name="$(basename -- "$source_file")"
 if [[ "$source_name" == *.* && "$source_name" != .* ]]; then
-    executable="$source_dir/${source_name%.*}"
+    executable="$build_dir/${source_name%.*}"
 else
-    executable="$source_file.out"
+    executable="$build_dir/$source_name.out"
 fi
 
 g++ -std=c++17 "$source_file" -o "$executable"
