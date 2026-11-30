@@ -1,0 +1,5 @@
+Designation,BoreDiameter(mm),OutsideDiameter(mm),Width(mm),BasicDynamicLoadRating(kN),LimitingSpeed(r/min)
+6006,30,55,13,13.8,17000
+6206,30,62,16,20.3,15000
+6005,25,47,12,11.9,20000
+6205,25,52,15,14.8,18000
