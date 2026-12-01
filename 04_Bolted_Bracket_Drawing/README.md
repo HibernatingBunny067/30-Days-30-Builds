@@ -32,7 +32,7 @@ Both sizes pass in shear (M10: n = 4.7). But the joint should hold by friction f
 
 ## 3. Drawing (Fusion)
 
-![Drawing](figures/04_drawing.png)
+![Drawing](figures/04_Drawing.png)
 
 [Full drawing (PDF)](figures/Day_04_Bracket_Drawing.pdf)
 
