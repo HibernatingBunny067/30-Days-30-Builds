@@ -1,11 +1,11 @@
 // Writing matrix multiplication after watching lecture 3 from MIT 18.06
-
+#include "matrix_utils.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std; 
 
-void fill(vector<vector<int>> &a, int val){
+void fill(vector<vector<double>> &a, double val){
 
     for(int i=0;i<a.size();i++){
         for(int j=0;j<a[0].size();j++){
@@ -15,9 +15,9 @@ void fill(vector<vector<int>> &a, int val){
 }
 
 void mat_mull(
-    const vector<vector<int>>& a, 
-    const vector<vector<int>>& b, 
-    vector<vector<int>>& c){
+    const vector<vector<double>>& a, 
+    const vector<vector<double>>& b, 
+    vector<vector<double>>& c){
 
         size_t rows = a.size();
         size_t inner = b.size();
@@ -32,30 +32,12 @@ void mat_mull(
         }
     }
 
-void display_mat(const vector<vector<int>> mat, string name = ""){
-
-    if(name != ""){
-        cout << "Matrix "<< name << ": " << "\n";
-    }
-
-    size_t r = mat.size();
-    size_t c = mat[0].size();
-
-    for(int i=0;i<r;i++){
-        for(size_t j=0;j<c;j++){
-                cout << mat[i][j] << " ";
-        }
-        cout << "\n";
-    }
-    cout << endl;
-}
-
 int main()
 {   
 
-    vector<vector<int>> a(3, vector<int>(3,1));
-    vector<vector<int>> b(3, vector<int>(3,1));
-    vector<vector<int>> c(3, vector<int>(3,1));
+    vector<vector<double>> a(3, vector<double>(3,1));
+    vector<vector<double>> b(3, vector<double>(3,1));
+    vector<vector<double>> c(3, vector<double>(3,1));
     fill(a,2);
     fill(b,3);
     fill(c,0);

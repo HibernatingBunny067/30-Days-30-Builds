@@ -35,49 +35,49 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 |---|---|---|---|---|
 | 06 | 03 Dec | Plate with a hole: stress concentration + mesh convergence | Fusion Simulation | coming |
 | 07 | 04 Dec | Shaft shoulder fillet study (Day 1 shaft) | Fusion Simulation | coming |
-| 08 | 05 Dec | Lightweighting a bracket over three FEA iterations | Fusion Simulation | coming |
-| 09 💻 | 06 Dec | My own 2D frame FEM solver | Python, PyNiteFEA | coming |
-| 10 ⭐ | 07 Dec | Column buckling: Euler, Johnson and imperfections | Python, Fusion Simulation | coming |
+| 08 | 05 Dec | Topology-optimised bracket, validated by FEA and fatigue | Fusion Simulation, Python | coming |
+| 09 💻 | 06 Dec | My own plane-stress FEM solver, verified against Kirsch | Python | coming |
+| 10 💻 ⭐ | 07 Dec | Frame buckling and imperfection sensitivity | Python, Fusion Simulation | coming |
 
 ### Block 3: CFD & Fluid Numerics
 
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
-| 11 💻 | 08 Dec | Convection–diffusion: central vs upwind vs QUICK | Python | coming |
-| 12 | 09 Dec | Backward-facing step vs Armaly et al. (1983) | OpenFOAM, ParaView | coming |
-| 13 | 10 Dec | Flow past a cylinder: steady wake and vortex shedding | OpenFOAM, ParaView, Python | coming |
-| 14 💻 | 11 Dec | Pipe network solver: Hardy Cross vs Newton–Raphson | Python | coming |
-| 15 ⭐ | 12 Dec | Orifice plate flow meter vs ISO 5167 | OpenFOAM, ParaView | coming |
+| 11 💻 | 08 Dec | TVD convection schemes, verified with manufactured solutions | Python | coming |
+| 12 | 09 Dec | Turbulent backward-facing step vs experiment, with GCI | OpenFOAM, ParaView, Python | coming |
+| 13 | 10 Dec | Cylinder wake: OpenFOAM vs my lattice Boltzmann solver | OpenFOAM, ParaView, Python | coming |
+| 14 💻 | 11 Dec | Lid-driven cavity Navier–Stokes solver vs Ghia et al. | Python, OpenFOAM | coming |
+| 15 ⭐ | 12 Dec | Orifice meter in CFD vs ISO 5167-2 | OpenFOAM, ParaView, Python | coming |
 
 ### Block 4: Heat Transfer
 
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
-| 16 💻 | 13 Dec | 2D transient conduction solver: explicit vs Crank–Nicolson | Python, Fusion Thermal | coming |
-| 17 | 14 Dec | Heat sink fin design | Python, Fusion Thermal | coming |
-| 18 | 15 Dec | Natural convection on a heated vertical plate | OpenFOAM, ParaView | coming |
-| 19 💻 | 16 Dec | Double-pipe heat exchanger: LMTD, NTU and a 1D marching model | Python | coming |
-| 20 ⭐ | 17 Dec | Shrink fit: Lamé vs thermal + structural FEA | Python, Fusion Simulation | coming |
+| 16 💻 | 13 Dec | 2D conduction solver: FTCS, Crank–Nicolson, ADI, verified by MMS | Python, Fusion Thermal | coming |
+| 17 | 14 Dec | Heat sink optimisation: 30 W at 80 °C | Python, Fusion Thermal | coming |
+| 18 | 15 Dec | Heated cavity vs de Vahl Davis, Ra 10³–10⁶ | OpenFOAM, ParaView, Python | coming |
+| 19 💻 | 16 Dec | Shell-and-tube heat exchanger: design and optimisation | Python | coming |
+| 20 ⭐ | 17 Dec | Shrink-fitted rotating hub: when does the fit let go? | Python, Fusion Simulation | coming |
 
 ### Block 5: Mechanisms & Vibration
 
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
-| 21 💻 | 18 Dec | Windshield wiper four-bar: synthesis and Newton–Raphson position solver | Python, Fusion | coming |
-| 22 | 19 Dec | Slider-crank + flywheel sizing | Python, Fusion | coming |
-| 23 | 20 Dec | Cam profile design with cycloidal motion | Python, Fusion | coming |
-| 24 💻 | 21 Dec | Torsional vibration of the Day 5 gearbox | Python | coming |
-| 25 ⭐ | 22 Dec | Keeping a motor bracket out of resonance | Python, Fusion Simulation | coming |
+| 21 💻 | 18 Dec | Wiper four-bar: optimal synthesis and inverse dynamics | Python, Fusion | coming |
+| 22 | 19 Dec | Single-cylinder engine: burn model, balancing, flywheel | Python, Fusion | coming |
+| 23 | 20 Dec | Cam design and follower jump: three motion laws, one spring | Python, Fusion | coming |
+| 24 💻 | 21 Dec | Gearbox torsional model: Campbell diagram and forced response | Python, Fusion | coming |
+| 25 ⭐ | 22 Dec | Motor bracket at resonance: stiffen it or add a tuned mass damper? | Fusion Simulation, Python | coming |
 
 ### Block 6: Control Systems
 
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
-| 26 💻 | 23 Dec | DC motor speed control: PID, saturation and anti-windup | Python (python-control) | coming |
-| 27 💻 | 24 Dec | Lead–lag servo design and discretisation | Python (python-control) | coming |
-| 28 💻 | 25 Dec | Active suspension with LQR on a quarter-car | Python (python-control, SciPy) | coming |
-| 29 💻 | 26 Dec | Temperature control of a heated block | Python | coming |
-| 30 ⭐ | 27 Dec | Capstone: motorised gearbox positioning system | Python | coming |
+| 26 💻 | 23 Dec | DC motor: system ID, cascaded PI and a Kalman speed estimate | Python (python-control) | coming |
+| 27 💻 | 24 Dec | Position servo by loop shaping, with backlash | Python (python-control) | coming |
+| 28 💻 | 25 Dec | Active suspension: LQR, LQG and a random road | Python (python-control) | coming |
+| 29 💻 | 26 Dec | Heated plate by MPC, on my own Day 16 conduction solver | Python (cvxpy, python-control) | coming |
+| 30 💻 ⭐ | 27 Dec | Capstone: gearbox digital twin, start–stop duty vs Day 2 limits | Python (python-control) | coming |
 
 The builds connect: the Day 1 shaft returns on Day 7, the Day 5 gearbox on Days 24 and 30, and the Day 16 solver on Day 29.
 
