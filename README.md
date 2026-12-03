@@ -27,7 +27,7 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 | 02 | 29 Nov | [Spur gear pair: Lewis bending and AGMA contact stress](02_Spur_Gear_Pair/) | Python, Fusion | DONE✅️ |
 | 03 | 30 Nov | [Bearing selection (L10 life) and split gearbox housing](03_Bearing_Selection_Housing/) | Python, Fusion | DONE✅️ |
 | 04 | 01 Dec | [Eccentrically loaded bolted bracket + GD&T drawing](04_Bolted_Bracket_Drawing/) | Python, Fusion | DONE✅️ |
-| 05 ⭐ | 02 Dec | Single-stage gear reducer assembly | Fusion | coming |
+| 05 ⭐ | 02 Dec | [Single-stage gear reducer assembly](05_Single_Staged_Gear_Reducer_Assembly/) | Python, Fusion | IN PROGRESS🟡 |
 
 ### Block 2: Structural FEA
 
