@@ -95,7 +95,7 @@ Prints the table above and writes `mass_inertia.csv` (Fusion columns left empty 
 
 ## AI use
 
-`mass_estimate.py` was written by me.
+`mass_estimate.py` was written by Claude (AI).
 
 ## References
 
