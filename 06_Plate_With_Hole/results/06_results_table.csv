@@ -1,0 +1,4 @@
+dW,level,global_pct,hole_mm,nodes,elements,peak_sxx_MPa,Kt_net,Kt_gross,source
+0.4,coarse,10,4,747,324,146.429,2.1964,3.6607,figures/d40_bad_mesh.png
+0.4,medium,5,2,3785,2076,151.683,2.2752,3.7921,figures/d40_medium_mesh.png
+0.4,fine,3,1,18447,11880,152.117,2.2818,3.8029,figures/d40_fine_mesh.png

@@ -1,0 +1,4 @@
+d_W,d_mm,sigma_gross_MPa,sigma_net_MPa,Kt_net_fit,Kt_gross_fit,sigma_max_MPa,Kt_net_chart,fit_vs_chart_pct
+0.2,20.0,40,50.0,2.5065,3.1331,125.3226,,
+0.4,40.0,40,66.6667,2.2329,3.7216,148.8629,,
+0.6,60.0,40,100.0,2.1062,5.2654,210.618,,
