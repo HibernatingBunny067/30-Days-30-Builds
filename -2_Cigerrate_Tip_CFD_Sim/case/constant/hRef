@@ -1,0 +1,14 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       uniformDimensionedScalarField;
+    location    "constant";
+    object      hRef;
+}
+
+// Height [m] where p_rgh equals the real pressure p: the top of the box.
+// With this, the 1 bar held on the open top edge is the actual pressure there,
+// so hot (light) air can leave through the top as easily as cold air.
+dimensions      [0 1 0 0 0 0 0];
+value           0.5;

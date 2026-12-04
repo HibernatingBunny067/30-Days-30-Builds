@@ -1,0 +1,105 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// 2D, 100 mm wide x 500 mm tall box of air. A cigarette 7 mm wide and 80 mm long stands
+// on the bottom centre. Its top 7 mm (a 7 x 7 mm square) is the hot tip.
+// Lengths in mm.
+//
+//   y = 500  12 ------- 13 ---- 14 ------- 15     top: open
+//             |          |  air  |          |
+//   y = 80    8 -------- 9 ----- 10 ------- 11
+//             |          |  tip  |          |
+//   y = 73    4 -------- 5 ----- 6 -------- 7
+//             |          |       |          |
+//             |   air    |  rod  |   air    |     left, right: open
+//             |          |       |          |
+//   y = 0     0 -------- 1 ----- 2 -------- 3     bottom: floor
+//         x = -50      -3.5     3.5        50
+//
+// Vertices 16-31 are the same points at z = 1 (one cell thick, 2D).
+
+scale   0.001;
+
+vertices
+(
+    (-50   0  0) (-3.5   0  0) (3.5   0  0) (50   0  0)
+    (-50  73  0) (-3.5  73  0) (3.5  73  0) (50  73  0)
+    (-50  80  0) (-3.5  80  0) (3.5  80  0) (50  80  0)
+    (-50 500  0) (-3.5 500  0) (3.5 500  0) (50 500  0)
+
+    (-50   0  1) (-3.5   0  1) (3.5   0  1) (50   0  1)
+    (-50  73  1) (-3.5  73  1) (3.5  73  1) (50  73  1)
+    (-50  80  1) (-3.5  80  1) (3.5  80  1) (50  80  1)
+    (-50 500  1) (-3.5 500  1) (3.5 500  1) (50 500  1)
+);
+
+// Cells are 0.35 mm at the tip (20 across it) and grow away from it
+// (to 2.5 mm at the sides, 2 mm at the floor, 2 mm at the top).
+// Fine enough to hold eddies of a few mm in the plume.
+blocks
+(
+    // left of the cigarette: beside the rod, beside the tip, above
+    hex (0 1 5 4 16 17 21 20)     (43 77 1)  simpleGrading (0.14 0.175 1)
+    hex (4 5 9 8 20 21 25 24)     (43 20 1)  simpleGrading (0.14 1     1)
+    hex (8 9 13 12 24 25 29 28)   (43 444 1) simpleGrading (0.14 5.7   1)
+    // above the tip
+    hex (9 10 14 13 25 26 30 29)  (20 444 1) simpleGrading (1    5.7   1)
+    // right of the cigarette
+    hex (2 3 7 6 18 19 23 22)     (43 77 1)  simpleGrading (7.14 0.175 1)
+    hex (6 7 11 10 22 23 27 26)   (43 20 1)  simpleGrading (7.14 1     1)
+    hex (10 11 15 14 26 27 31 30) (43 444 1) simpleGrading (7.14 5.7   1)
+);
+
+boundary
+(
+    tip                         // hot 7 x 7 mm end of the cigarette
+    {
+        type wall;
+        faces
+        (
+            (9 10 26 25)        // top
+            (5 9 25 21)         // left side
+            (6 10 26 22)        // right side
+        );
+    }
+    rod                         // rest of the cigarette
+    {
+        type wall;
+        faces
+        (
+            (1 5 21 17)         // left side
+            (2 6 22 18)         // right side
+        );
+    }
+    floor
+    {
+        type wall;
+        faces
+        (
+            (0 1 17 16)
+            (2 3 19 18)
+        );
+    }
+    atmosphere                  // open: air flows in and out
+    {
+        type patch;
+        faces
+        (
+            (0 4 20 16) (4 8 24 20) (8 12 28 24)        // left
+            (3 7 23 19) (7 11 27 23) (11 15 31 27)      // right
+            (12 13 29 28) (13 14 30 29) (14 15 31 30)   // top
+        );
+    }
+);
+
+// All faces not listed above are the front and back of the 2D slice.
+defaultPatch
+{
+    name frontAndBack;
+    type empty;
+}

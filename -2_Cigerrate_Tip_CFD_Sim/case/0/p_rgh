@@ -1,0 +1,32 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+// p_rgh is pressure minus the weight of the air above (p - rho*g*h).
+// In still air it is the same everywhere, so the open edges can hold it fixed.
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 1e5;
+
+boundaryField
+{
+    "(tip|rod|floor)"
+    {
+        type            fixedFluxPressure;
+        value           uniform 1e5;
+    }
+    atmosphere
+    {
+        type            totalPressure;
+        p0              uniform 1e5;
+        value           uniform 1e5;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

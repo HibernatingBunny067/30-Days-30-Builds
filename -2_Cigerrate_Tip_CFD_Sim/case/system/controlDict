@@ -1,0 +1,31 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+// buoyantPimpleFoam = Navier-Stokes + energy equation + gravity,
+// with density from the ideal gas law (hot air is lighter).
+application     buoyantPimpleFoam;
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         10;         // plume reaches the top in ~1 s, eddies need a few more
+
+deltaT          1e-4;
+adjustTimeStep  yes;        // pick the time step from the flow speed
+maxCo           0.5;
+
+writeControl    adjustable;
+writeInterval   0.1;
+purgeWrite      0;
+writeFormat     binary;     // smaller files (55k cells)
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;

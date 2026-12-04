@@ -1,0 +1,41 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      thermophysicalProperties;
+}
+
+// Air. Smoke is >99 % air, so its properties are air's.
+//   density:   ideal gas, rho = p / (R T)       -> 1.18 kg/m3 at 300 K, 0.44 at 800 K
+//   viscosity: Sutherland's law, rises with T   -> 1.85e-5 Pa.s at 300 K, 3.6e-5 at 800 K
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       sutherland;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       28.96;
+    }
+    thermodynamics
+    {
+        Cp              1005;
+        Hf              0;
+    }
+    transport
+    {
+        As              1.458e-06;
+        Ts              110.4;
+    }
+}

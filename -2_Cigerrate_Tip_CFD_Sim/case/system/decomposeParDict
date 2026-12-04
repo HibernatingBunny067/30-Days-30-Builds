@@ -1,0 +1,12 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      decomposeParDict;
+}
+
+// Split the mesh into 4 pieces to run on 4 cores.
+numberOfSubdomains  4;
+method              scotch;
