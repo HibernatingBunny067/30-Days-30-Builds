@@ -33,7 +33,7 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
-| 06 | 03 Dec | Plate with a hole: stress concentration + mesh convergence | Fusion Simulation | coming |
+| 06 | 03 Dec | [Plate with a hole: stress concentration + mesh convergence](06_Plate_With_Hole/) | Fusion Simulation, Python | IN PROGRESS🟡 |
 | 07 | 04 Dec | Shaft shoulder fillet study (Day 1 shaft) | Fusion Simulation | coming |
 | 08 | 05 Dec | Topology-optimised bracket, validated by FEA and fatigue | Fusion Simulation, Python | coming |
 | 09 💻 | 06 Dec | My own plane-stress FEM solver, verified against Kirsch | Python | coming |

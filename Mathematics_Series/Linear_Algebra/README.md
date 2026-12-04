@@ -12,7 +12,7 @@
 - [x] 02. Elimination with Matrices
 - [x] 03. Multiplication and Inverse Matrices ([notes](NOTES/Lecture_03_Invserse_Mat_Mul.md))
 - [x] 04. Factorization into A = LU ([notes](NOTES/Lecture_04_LU_Decomposition.md))
-- [ ] 05. Transposes, Permutations, Spaces R^n ([notes](NOTES/Lecture_05_Permutations_and_Spaces.md)) *(in progress)*
+- [x] 05. Transposes, Permutations, Spaces R^n ([notes](NOTES/Lecture_05_Permutations_and_Spaces.md)) *(in progress)*
 - [ ] 06. Column Space and Nullspace
 - [ ] 07. Solving Ax = 0: Pivot Variables, Special Solutions
 - [ ] 08. Solving Ax = b: Row Reduced Form R
