@@ -91,6 +91,7 @@ Built before the series started.
 |---|---|
 | [`-1_LatticeBoltzman_Solver`](-1_LatticeBoltzman_Solver/) | Interactive 2D wind tunnel in the browser: D2Q9 Lattice Boltzmann solver in NumPy, FastAPI WebSocket server, WebGL renderer. (A C++ rewrite is in progress). |
 | [`00_Kalman_Filters`](00_Kalman_Filters/) | Linear and extended Kalman filters (work in progress). |
+| [`-2_Cigeratte_Tip_CFD_Sim`](-2_Cigerrate_Tip_CFD_Sim)                                          | Simplified  Cigerrate  tip flume CFD simulation in OpenFOAM.                                                       |
 
 ---
 
