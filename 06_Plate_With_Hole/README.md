@@ -67,6 +67,8 @@ All values come from the max probe in each screenshot. $K_{t,n}$ uses $\sigma_{n
 
 The peak rises as the mesh is refined, and each step changes it less. The hole-face size halves each time (4 → 2 → 1 mm), so a Richardson estimate with $r$ = 2 gives an observed order $p \approx$ 3.6 and a limit $\sigma_\infty \approx$ **152.16 MPa**. That's only 0.03% above the fine mesh. Treat it as a cross-check, not an exact value: the global size didn't halve each step, so $r$ = 2 is only approximate.
 
+![Peak σxx against element count](figures/06_convergence.png)
+
 On the fine mesh, the peak sits exactly where theory puts it: the hole edge on the ligament (x = 0, y = 20 mm), at z = 0, which is mid-thickness of the real plate.
 
 | Coarse (Normal XX) | Medium (Normal XX) |
@@ -99,20 +101,21 @@ The FEA sits a little **above** the chart. Peterson's curve is a 2D (plane stres
 - [x] Read Normal XX on the coarse d/W = 0.4 study.
 - [ ] Fill in the Peterson chart readings in `kt_chart` in `hand_calculation.py`.
 - [x] `results/06_results_table.csv` started (d/W = 0.4).
-- [ ] Convergence plot (peak σxx against element count).
+- [x] Convergence plot (peak σxx against element count): `convergence.py`.
 - [ ] Screenshots of the set-up, with constraints visible, in `cad/`.
 
 ## Run
 
 ```bash
 python hand_calculation.py
+python convergence.py
 ```
 
-Writes `results/06_hand_calc.csv` and `figures/06_kt_hand_calc.png`. The FEA was run in Autodesk Fusion (Static Stress).
+`hand_calculation.py` writes `results/06_hand_calc.csv` and `figures/06_kt_hand_calc.png`. `convergence.py` reads the Fusion results in `results/06_results_table.csv` and writes `figures/06_convergence.png`. To add a run, append a row to the CSV and run it again. The FEA was run in Autodesk Fusion (Static Stress).
 
 ## AI use
 
-In `hand_calculation.py`, the functions down to `sigma_max()` are my own; the table, checks, CSV and plot were written by Claude (AI). Claude also helped me check the Fusion set-up and drafted this README from my results and screenshots.
+In `hand_calculation.py`, the functions down to `sigma_max()` are my own; the table, checks, CSV and plot were written by Claude (AI). `convergence.py` was written by Claude from my Fusion results. Claude also helped me check the Fusion set-up and drafted this README from my results and screenshots.
 
 ## References
 
