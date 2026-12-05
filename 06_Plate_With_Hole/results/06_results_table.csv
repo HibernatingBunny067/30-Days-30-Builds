@@ -1,4 +1,10 @@
 dW,level,global_pct,hole_mm,nodes,elements,peak_sxx_MPa,Kt_net,Kt_gross,source
+0.2,coarse,10,2,1555,828,127.462,2.5492,3.1866,figures/d20_bad_mesh.png
+0.2,medium,5,1,9735,6120,130.336,2.6067,3.2584,figures/d20_medium_mesh.png
+0.2,fine,3,0.5,49980,33990,130.456,2.6091,3.2614,figures/d20_fine_mesh.png
 0.4,coarse,10,4,747,324,146.429,2.1964,3.6607,figures/d40_bad_mesh.png
 0.4,medium,5,2,3785,2076,151.683,2.2752,3.7921,figures/d40_medium_mesh.png
 0.4,fine,3,1,18447,11880,152.117,2.2818,3.8029,figures/d40_fine_mesh.png
+0.6,coarse,10,6,918,405,211.025,2.1103,5.2756,figures/d60_bad_mesh.png
+0.6,medium,5,3,4715,2616,214.099,2.1410,5.3525,figures/d60_medium_mesh.png
+0.6,fine,3,1.5,12159,7344,214.969,2.1497,5.3742,figures/d60_fine_mesh.png

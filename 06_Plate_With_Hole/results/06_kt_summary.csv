@@ -1,0 +1,4 @@
+dW,t_over_d,elements_fine,last_change_pct,sigma_net_MPa,sigma_max_peterson_MPa,sigma_max_fea_MPa,sigma_richardson_MPa,richardson_p,Kt_net_peterson,Kt_net_fea,Kt_gross_peterson,Kt_gross_fea,fea_vs_peterson_pct,tolerance_pct,pass
+0.2,0.5,33990,0.0921,50.0,125.3226,130.456,130.4612,4.582,2.5065,2.6091,3.1331,3.2614,4.0961,3.0,False
+0.4,0.25,11880,0.2861,66.6667,148.8629,152.117,152.1561,3.5976,2.2329,2.2818,3.7216,3.8029,2.1859,3.0,True
+0.6,0.1667,7344,0.4064,100.0,210.618,214.969,215.3124,1.821,2.1062,2.1497,5.2654,5.3742,2.0658,5.0,True

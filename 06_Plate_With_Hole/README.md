@@ -7,14 +7,22 @@ A steel plate 100 mm wide and 10 mm thick, with a central hole, is pulled at 40 
 1. What is the peak stress at the edge of the hole, and how does it compare with Peterson's chart?
 2. How fine does the mesh have to be before the FEA number can be trusted?
 
-**Result so far (d/W = 0.4):** the converged peak σxx is **152.1 MPa**, which gives $K_{t,n}$ = **2.28** against Peterson's 2.23 (**+2.2%**, inside the ±3% target). The last two meshes differ by **0.29%**, and a Richardson estimate puts the limit at 152.16 MPa. d/W = 0.2 and 0.6 are still to run.
+**Result:** for all three hole sizes, the peak stress changes by less than 0.5% between the last two meshes. FEA sits **above** Peterson's curve every time:
+
+| d/W | Peterson $K_{t,n}$ | FEA $K_{t,n}$ | Difference | Target | Verdict |
+|---|---|---|---|---|---|
+| 0.2 | 2.507 | 2.609 | **+4.1%** | ±3% | **Fails** |
+| 0.4 | 2.233 | 2.282 | +2.2% | ±3% | Passes |
+| 0.6 | 2.106 | 2.150 | +2.1% | ±5% | Passes |
+
+The gap is largest for the smallest hole, where the plate is thickest relative to the hole (t/d = 0.5). That fits a 3D effect that Peterson's 2D chart leaves out, but it isn't confirmed yet (see section 4).
 
 ## Problem
 
 | Quantity | Value |
 |---|---|
 | Plate | W = 100 mm, L = 400 mm, t = 10 mm |
-| Hole | d = 40 mm (d/W = 0.4); 20 and 60 mm still to run |
+| Holes | d = 20, 40, 60 mm (d/W = 0.2, 0.4, 0.6) |
 | Load | uniform tension, $\sigma_{gross}$ = 40 MPa on the end face (P = 40 kN on the full plate) |
 | Material | steel, linear elastic ($K_t$ does not depend on E) |
 | Model | 1/8 of the plate: a quarter in plane, half the thickness |
@@ -42,7 +50,7 @@ Every peak is below yield (250 MPa), so a linear model is valid.
 
 ## 2. FEA set-up (Fusion, Static Stress)
 
-The plate is symmetric about three planes, so only 1/8 of it is modelled: 200 × 50 mm with a quarter hole, extruded 5 mm. The hole diameter is a user parameter, `hole_d`.
+The plate is symmetric about three planes, so only 1/8 of it is modelled: 200 × 50 mm with a quarter hole, extruded 5 mm. The hole diameter is a user parameter, `hole_d`, with one design file per hole size.
 
 | Face | Constraint | What it represents |
 |---|---|---|
@@ -53,9 +61,21 @@ The plate is symmetric about three planes, so only 1/8 of it is modelled: 200 ×
 
 Each cut face is a symmetry plane: material there can slide along the plane but not move through it. A **fixed** constraint would also stop the plate thinning under load (the Poisson contraction) and give a different problem. Without the z = 0 cut, nothing stops the model sliding through its thickness, so the solver has no unique solution.
 
-## 3. Mesh convergence (d/W = 0.4)
+The mesh uses Fusion solid tetrahedral elements. The global size is the average element size as a % of model size (10%, 5%, 3%), plus a local mesh control on the hole face at r/5, r/10 and r/20 (r is the hole radius).
 
-Fusion solid tetrahedral elements. The global size is the average element size as a % of model size, plus a local mesh control on the hole face.
+## 3. Mesh convergence
+
+Peak **Normal XX** at the hole edge on the ligament (x = 0, y = d/2), read from the max probe in each screenshot. Full data: `results/06_results_table.csv`.
+
+### d/W = 0.2 (d = 20 mm, $\sigma_{net}$ = 50.0 MPa, Peterson $\sigma_{max}$ = 125.3 MPa)
+
+| Mesh | Global | Hole face | Nodes | Elements | Peak σxx (MPa) | $K_{t,n}$ | $K_{t,g}$ | Change in σxx |
+|---|---|---|---|---|---|---|---|---|
+| Coarse | 10% | 2 mm | 1 555 | 828 | 127.462 | 2.549 | 3.187 | n/a |
+| Medium | 5% | 1 mm | 9 735 | 6 120 | 130.336 | 2.607 | 3.258 | +2.25% |
+| Fine | 3% | 0.5 mm | 49 980 | 33 990 | **130.456** | **2.609** | **3.261** | **+0.09%** |
+
+### d/W = 0.4 (d = 40 mm, $\sigma_{net}$ = 66.7 MPa, Peterson $\sigma_{max}$ = 148.9 MPa)
 
 | Mesh | Global | Hole face | Nodes | Elements | Peak σxx (MPa) | $K_{t,n}$ | $K_{t,g}$ | Change in σxx |
 |---|---|---|---|---|---|---|---|---|
@@ -63,45 +83,63 @@ Fusion solid tetrahedral elements. The global size is the average element size a
 | Medium | 5% | 2 mm | 3 785 | 2 076 | 151.683 | 2.275 | 3.792 | +3.59% |
 | Fine | 3% | 1 mm | 18 447 | 11 880 | **152.117** | **2.282** | **3.803** | **+0.29%** |
 
-All values come from the max probe in each screenshot. $K_{t,n}$ uses $\sigma_{net}$ = 66.67 MPa and $K_{t,g}$ uses $\sigma_{gross}$ = 40 MPa. Data: `results/06_results_table.csv`.
+### d/W = 0.6 (d = 60 mm, $\sigma_{net}$ = 100.0 MPa, Peterson $\sigma_{max}$ = 210.6 MPa)
 
-The peak rises as the mesh is refined, and each step changes it less. The hole-face size halves each time (4 → 2 → 1 mm), so a Richardson estimate with $r$ = 2 gives an observed order $p \approx$ 3.6 and a limit $\sigma_\infty \approx$ **152.16 MPa**. That's only 0.03% above the fine mesh. Treat it as a cross-check, not an exact value: the global size didn't halve each step, so $r$ = 2 is only approximate.
+| Mesh | Global | Hole face | Nodes | Elements | Peak σxx (MPa) | $K_{t,n}$ | $K_{t,g}$ | Change in σxx |
+|---|---|---|---|---|---|---|---|---|
+| Coarse | 10% | 6 mm | 918 | 405 | 211.025 | 2.110 | 5.276 | n/a |
+| Medium | 5% | 3 mm | 4 715 | 2 616 | 214.099 | 2.141 | 5.352 | +1.46% |
+| Fine | 3% | 1.5 mm | 12 159 | 7 344 | **214.969** | **2.150** | **5.374** | **+0.41%** |
 
-![Peak σxx against element count](figures/06_convergence.png)
+![Peak σxx / Peterson against element count](figures/06_convergence.png)
 
-On the fine mesh, the peak sits exactly where theory puts it: the hole edge on the ligament (x = 0, y = 20 mm), at z = 0, which is mid-thickness of the real plate.
+In every case the peak rises as the mesh is refined, and each step changes it less. The hole-face size halves at each step, so a Richardson estimate with $r$ = 2 gives:
 
-| Coarse (Normal XX) | Medium (Normal XX) |
-|---|---|
-| ![Coarse mesh](figures/d40_bad_mesh.png) | ![Medium mesh](figures/d40_medium_mesh.png) |
-
-Even the coarse mesh, with only 324 elements, gets σxx within 3.7% of the fine mesh. That's because the 4 mm local control on the hole face puts small elements where the stress changes fastest.
-
-An earlier screenshot showed a von Mises peak of 117.1 MPa, 21% below the hand calc. It cannot come from the same solution as these results. The hole surface is traction-free, so one principal stress there is zero, which forces von Mises to be at least $\tfrac{\sqrt{3}}{2}\sigma_{xx}$ ≈ 127 MPa at the coarse-mesh peak. It most likely came from an earlier set-up, so it is left out of the study.
-
-## 4. Comparison with Peterson (d/W = 0.4)
-
-| Quantity | Hand calc (Peterson fit) | FEA (fine mesh) | Difference |
+| d/W | Observed order $p$ | $\sigma_\infty$ (MPa) | Above the fine mesh by |
 |---|---|---|---|
-| $\sigma_{max}$ | 148.9 MPa | 152.1 MPa | +2.2% |
-| $K_{t,n}$ (net section) | 2.233 | 2.282 | +2.2% |
-| $K_{t,g}$ (gross section) | 3.722 | 3.803 | +2.2% |
+| 0.2 | 4.6 | 130.46 | 0.00% |
+| 0.4 | 3.6 | 152.16 | 0.03% |
+| 0.6 | 1.8 | 215.31 | 0.16% |
 
-The FEA sits a little **above** the chart. Peterson's curve is a 2D (plane stress) result. In a real 10 mm plate, the hole-edge stress is a few percent higher at mid-thickness than at the free surfaces, and mid-thickness is where the FEA peak sits. The curve fit also carries its own small error relative to the chart.
+The fine meshes are effectively converged. Treat these as a cross-check rather than exact values: the global size didn't halve at each step, so $r$ = 2 is only approximate.
+
+Every peak sits at the hole edge on the ligament, as theory says. Where the label is readable on the fine meshes, the peak is at z = 0, which is mid-thickness of the real plate.
+
+| d/W | Coarse | Medium | Fine |
+|---|---|---|---|
+| 0.2 | ![](figures/d20_bad_mesh.png) | ![](figures/d20_medium_mesh.png) | ![](figures/d20_fine_mesh.png) |
+| 0.4 | ![](figures/d40_bad_mesh.png) | ![](figures/d40_medium_mesh.png) | ![](figures/d40_fine_mesh.png) |
+| 0.6 | ![](figures/d60_bad_mesh.png) | ![](figures/d60_medium_mesh.png) | ![](figures/d60_fine_mesh.png) |
+
+**The 117 MPa run.** An earlier d/W = 0.4 screenshot showed a von Mises peak of 117.1 MPa, 21% below the hand calc. It cannot come from the same solution as these results. The hole surface is traction-free, so one principal stress there is zero, which forces von Mises to be at least $\tfrac{\sqrt{3}}{2}\sigma_{xx}$ ≈ 127 MPa at the coarse-mesh peak. It most likely came from an earlier set-up, so it is left out of the study.
+
+## 4. Comparison with Peterson
+
+| d/W | t/d | Peterson $K_{t,n}$ | FEA $K_{t,n}$ | Difference | Peterson $\sigma_{max}$ (MPa) | FEA $\sigma_{max}$ (MPa) | Peterson $K_{t,g}$ | FEA $K_{t,g}$ |
+|---|---|---|---|---|---|---|---|---|
+| 0.2 | 0.50 | 2.507 | 2.609 | **+4.1%** | 125.3 | 130.5 | 3.133 | 3.261 |
+| 0.4 | 0.25 | 2.233 | 2.282 | +2.2% | 148.9 | 152.1 | 3.722 | 3.803 |
+| 0.6 | 0.17 | 2.106 | 2.150 | +2.1% | 210.6 | 215.0 | 5.265 | 5.374 |
+
+![FEA K_t against the Peterson curve](figures/06_kt_vs_dW.png)
+
+The FEA sits **above** the chart for every hole, and the mesh can't explain that: all three are converged to within 0.5%. Two causes remain:
+
+1. **3D thickness effect (most likely).** Peterson's curve is a 2D (plane stress) result. In a real plate, the hole-edge stress is higher at mid-thickness than at the free surfaces, and mid-thickness is where these peaks sit. The effect should grow as the plate gets thicker relative to the hole, and it does: +4.1% at t/d = 0.5 against about +2% at t/d = 0.25 and 0.17.
+2. **The curve fit itself.** It's a polynomial fit to the chart, not the chart. The Peterson chart readings aren't filled in yet, so how far the fit is from the chart is still unknown.
+
+d/W = 0.2 fails the ±3% target by 1.1 percentage points. I'm reporting that as a result, not hiding it. The check that would settle it: probe σxx on the free surface (z = 5 mm) of the d/W = 0.2 fine mesh. If the 3D effect is the cause, the surface value should land closer to Peterson than the mid-plane peak does.
 
 ## Takeaway
 
-- **Say which nominal stress.** The same 152 MPa peak is $K_t$ = 2.28 on the net section and 3.80 on the gross section.
-- **Refine where the gradient is.** With a local mesh control on the hole, 324 elements came within 3.7% of the converged peak. The 21% miss came from reading a result whose set-up I couldn't account for, not from the mesh.
-- **A guide for Days 7 and 8:** at this hole, a 2 mm local mesh (about a tenth of the hole radius) was already within 0.3% of the 1 mm mesh. That's one hole size so far, so treat it as a starting point and still run the convergence check.
+- **Say which nominal stress.** At d/W = 0.6, the same 215 MPa peak is $K_t$ = 2.15 on the net section and 5.37 on the gross section.
+- **Refine where the gradient is.** With a local mesh control on the hole at r/10, the peak was within 0.1–0.4% of the r/20 mesh for all three holes. For Days 7 and 8: start with a local size of about a tenth of the fillet or hole radius, then refine once to confirm.
+- **A converged answer can still disagree with the chart.** Once the mesh is ruled out, the gap is physics or the reference. Here it grows with t/d, which points at the 2D assumption behind the chart.
 
 ## Still to do
 
-- [ ] d/W = 0.2 and 0.6: the same three-level convergence study.
-- [x] Read Normal XX on the coarse d/W = 0.4 study.
+- [ ] Probe σxx at the free surface (z = 5 mm) on the d/W = 0.2 fine mesh, to test the thickness explanation.
 - [ ] Fill in the Peterson chart readings in `kt_chart` in `hand_calculation.py`.
-- [x] `results/06_results_table.csv` started (d/W = 0.4).
-- [x] Convergence plot (peak σxx against element count): `convergence.py`.
 - [ ] Screenshots of the set-up, with constraints visible, in `cad/`.
 
 ## Run
@@ -111,7 +149,10 @@ python hand_calculation.py
 python convergence.py
 ```
 
-`hand_calculation.py` writes `results/06_hand_calc.csv` and `figures/06_kt_hand_calc.png`. `convergence.py` reads the Fusion results in `results/06_results_table.csv` and writes `figures/06_convergence.png`. To add a run, append a row to the CSV and run it again. The FEA was run in Autodesk Fusion (Static Stress).
+- `hand_calculation.py` writes `results/06_hand_calc.csv` and `figures/06_kt_hand_calc.png`.
+- `convergence.py` reads the Fusion results in `results/06_results_table.csv`. It prints the convergence and Richardson estimates for each d/W, and writes `results/06_kt_summary.csv`, `figures/06_convergence.png` and `figures/06_kt_vs_dW.png`.
+
+To add a run, append a row to the CSV and rerun. The FEA was run in Autodesk Fusion (Static Stress).
 
 ## AI use
 
