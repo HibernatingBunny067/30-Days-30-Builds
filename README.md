@@ -34,7 +34,7 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 | Day | Date | Build | Tools | Status |
 |---|---|---|---|---|
 | 06 | 03 Dec | [Plate with a hole: stress concentration + mesh convergence](06_Plate_With_Hole/) | Fusion Simulation, Python | DONE✅️ |
-| 07 | 04 Dec | Shaft shoulder fillet study (Day 1 shaft) | Fusion Simulation | coming |
+| 07 | 04 Dec | [The floating slinky: a dropped spring modelled from scratch, checked against a real slinky](07_Slinky_Drop/) | Python (NumPy, Matplotlib) | DONE✅️ |
 | 08 | 05 Dec | Topology-optimised bracket, validated by FEA and fatigue | Fusion Simulation, Python | coming |
 | 09 💻 | 06 Dec | My own plane-stress FEM solver, verified against Kirsch | Python | coming |
 | 10 💻 ⭐ | 07 Dec | Frame buckling and imperfection sensitivity | Python, Fusion Simulation | coming |
@@ -79,7 +79,7 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 | 29 💻 | 26 Dec | Heated plate by MPC, on my own Day 16 conduction solver | Python (cvxpy, python-control) | coming |
 | 30 💻 ⭐ | 27 Dec | Capstone: gearbox digital twin, start–stop duty vs Day 2 limits | Python (python-control) | coming |
 
-The builds connect: the Day 1 shaft returns on Day 7, the Day 5 gearbox on Days 24 and 30, and the Day 16 solver on Day 29.
+The builds connect: the Day 5 gearbox returns on Days 24 and 30, and the Day 16 solver on Day 29.
 
 ---
 

@@ -47,13 +47,13 @@ Full table, including $K_f$, $K_{fs}$, $S_e$ and the DE-Goodman minimum diameter
 
 ## 3. CAD (Fusion)
 
-Parametric shaft: every diameter, length and fillet is a named user parameter, so later days (5, 7, 24) can change it.
+Parametric shaft: every diameter, length and fillet is a named user parameter, so later days (5, 24) can change it.
 
 ![Fusion model of the shaft](figures/01_shaft_render.png)
 
 ## Takeaway
 
-I expected the gear keyseat to govern. It has the largest stress concentration in torsion, but it sits where the moment is only 44.7 N·m. The overhung pulley levers the shaft over bearing B, so the small steps beside B carry 59–64 N·m and set the design. Ø30 at the bearings is enough ($n_f$ = 2.38 at the worst step). Day 7 refines the $K_t$ at the x = 132 mm shoulder with FEA.
+I expected the gear keyseat to govern. It has the largest stress concentration in torsion, but it sits where the moment is only 44.7 N·m. The overhung pulley levers the shaft over bearing B, so the small steps beside B carry 59–64 N·m and set the design. Ø30 at the bearings is enough ($n_f$ = 2.38 at the worst step).
 
 **Limitations:** first-iteration $K_t$ values (conservative); simple supports at bearing centres; point loads.
 

@@ -13,9 +13,9 @@
 - [x] 03. Multiplication and Inverse Matrices ([notes](NOTES/Lecture_03_Invserse_Mat_Mul.md))
 - [x] 04. Factorization into A = LU ([notes](NOTES/Lecture_04_LU_Decomposition.md))
 - [x] 05. Transposes, Permutations, Spaces R^n ([notes](NOTES/Lecture_05_Permutations_and_Spaces.md)) *(in progress)*
-- [ ] 06. Column Space and Nullspace
-- [ ] 07. Solving Ax = 0: Pivot Variables, Special Solutions
-- [ ] 08. Solving Ax = b: Row Reduced Form R
+- [x] 06. Column Space and Nullspace
+- [x] 07. Solving Ax = 0: Pivot Variables, Special Solutions
+- [x] 08. Solving Ax = b: Row Reduced Form R
 - [ ] 09. Independence, Basis, and Dimension
 - [ ] 10. The Four Fundamental Subspaces
 - [ ] 11. Matrix Spaces; Rank 1; Small World Graphs
