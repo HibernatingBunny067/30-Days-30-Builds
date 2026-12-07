@@ -35,7 +35,7 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 |---|---|---|---|---|
 | 06 | 03 Dec | [Plate with a hole: stress concentration + mesh convergence](06_Plate_With_Hole/) | Fusion Simulation, Python | DONE✅️ |
 | 07 | 04 Dec | [The floating slinky: a dropped spring modelled from scratch, checked against a real slinky](07_Slinky_Drop/) | Python (NumPy, Matplotlib) | DONE✅️ |
-| 08 | 05 Dec | Topology-optimised bracket, validated by FEA and fatigue | Fusion Simulation, Python | coming |
+| 08 | 05 Dec | Why falling chimneys snap in mid-air | Python | DONE✅️ |
 | 09 💻 | 06 Dec | My own plane-stress FEM solver, verified against Kirsch | Python | coming |
 | 10 💻 ⭐ | 07 Dec | Frame buckling and imperfection sensitivity | Python, Fusion Simulation | coming |
 

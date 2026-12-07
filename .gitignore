@@ -249,3 +249,4 @@ artifacts/
 logs/
 .venv/
 .vscode
+_archive/

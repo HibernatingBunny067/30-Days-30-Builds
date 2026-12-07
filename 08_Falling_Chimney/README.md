@@ -126,11 +126,11 @@ Weaker mortar cracks earlier, at a small tilt, where the bending is still small 
 
 The crack opens on the underside while the back edges keep pressing together, so the two pieces stay joined like a hinge. After the break the model is a **double pendulum**: the lower piece (length $L_1 = s_b$, mass $m_1$) on the base hinge, the upper piece ($L_2 = L - s_b$, $m_2$) on a frictionless pin at the crack, both starting with the angle and spin of the chimney at the break. From the Lagrangian:
 
-```math 
-$\begin{bmatrix} \tfrac13 m_1 L_1^2 + m_2 L_1^2 & \tfrac12 m_2 L_1 L_2\cos(\theta_1-\theta_2) \\ \tfrac12 m_2 L_1 L_2\cos(\theta_1-\theta_2) & \tfrac13 m_2 L_2^2 \end{bmatrix}
+$$
+\begin{bmatrix} \tfrac13 m_1 L_1^2 + m_2 L_1^2 & \tfrac12 m_2 L_1 L_2\cos(\theta_1-\theta_2) \\ \tfrac12 m_2 L_1 L_2\cos(\theta_1-\theta_2) & \tfrac13 m_2 L_2^2 \end{bmatrix}
 \begin{bmatrix}\ddot\theta_1 \\ \ddot\theta_2\end{bmatrix} =
-\begin{bmatrix} -\tfrac12 m_2 L_1 L_2 \sin(\theta_1-\theta_2)\,\dot\theta_2^2 + (\tfrac12 m_1 + m_2)\,g L_1 \sin\theta_1 \\ \tfrac12 m_2 L_1 L_2 \sin(\theta_1-\theta_2)\,\dot\theta_1^2 + \tfrac12 m_2 g L_2 \sin\theta_2 \end{bmatrix}$
-```
+\begin{bmatrix} -\tfrac12 m_2 L_1 L_2 \sin(\theta_1-\theta_2)\,\dot\theta_2^2 + (\tfrac12 m_1 + m_2)\,g L_1 \sin\theta_1 \\ \tfrac12 m_2 L_1 L_2 \sin(\theta_1-\theta_2)\,\dot\theta_1^2 + \tfrac12 m_2 g L_2 \sin\theta_2 \end{bmatrix}
+$$
 
 Right after the break, the lower piece's angular acceleration is higher than the whole chimney's was, and the upper piece's is lower. The lower piece rotates away and the chimney jackknifes at the crack.
 

@@ -121,8 +121,6 @@ class Slinky_Model:
 
 
 
-
-
 def make_slinky(n_masses, t_end, ideal=False):
     '''Slinky A (the default), or the ideal zero-length spring used as a regression case.'''
     if ideal:
