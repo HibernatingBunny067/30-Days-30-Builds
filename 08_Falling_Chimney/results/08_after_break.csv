@@ -1,0 +1,2 @@
+sigma_t_MPa,theta_b_deg,s_b_m,t_break_s,t_break_to_ground_s,first_contact,lower_angle_at_contact_deg,upper_angle_at_contact_deg,kink_at_contact_deg,top_at_contact_x_m,top_at_contact_y_m,unbroken_fall_time_s
+0.3,17.3499,16.45,5.8495,2.1838,lower piece,90.0,34.3734,55.6266,29.7459,19.4376,8.6498
