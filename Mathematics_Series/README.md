@@ -6,6 +6,8 @@
 5. [Dynamical Systems](https://www.youtube.com/watch?v=41P4vFP7RWo&list=PLXsDp0z6VWFQlsNP4tamU-QtSAG77u4T9)
 6. [Complex Analysis](https://youtube.com/playlist?list=PLMrJAkhIeNNQBRslPb7I0yTnES981R8Cg&si=pfMePGaLx96Wkaq1)
 7. [Fourier Analysis](https://youtube.com/playlist?list=PLMrJAkhIeNNT_Xh3Oy0Y4LTj0Oxo8GqsC&si=un0VsLNcVeEWHkSu)
+8. [Numerical Analysis (I found it interesting, don't know what level is it best suited to](https://www.youtube.com/playlist?list=PLHrg69yaUAPeiLEsa-1KauSe2HaA0Wf6I)
 
 # Primary Books (if used)
 1. Introduction to Linear Algebra - Gilbert Strang
+2. Numerical Analysis - Burden, Richard L, Faires, J. Douglas

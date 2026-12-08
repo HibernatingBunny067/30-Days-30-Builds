@@ -36,8 +36,8 @@ Daily posts on X: **[@harrykesh067](https://x.com/harrykesh067)**
 | 06 | 03 Dec | [Plate with a hole: stress concentration + mesh convergence](06_Plate_With_Hole/) | Fusion Simulation, Python | DONE✅️ |
 | 07 | 04 Dec | [The floating slinky: a dropped spring modelled from scratch, checked against a real slinky](07_Slinky_Drop/) | Python (NumPy, Matplotlib) | DONE✅️ |
 | 08 | 05 Dec | [Why falling chimneys snap in mid-air](08_Falling_Chimney/) | Python | DONE✅️ |
-| 09 💻 | 06 Dec | My own plane-stress FEM solver, verified against Kirsch | Python | coming |
-| 10 💻 ⭐ | 07 Dec | Frame buckling and imperfection sensitivity | Python, Fusion Simulation | coming |
+| 09 💻 | 06 Dec | [My own truss bridge solver: the diagonal that flips sign as a truck crosses](09_Truss_Bridge_Solver/) | Python (NumPy, Matplotlib) | DONE✅️ |
+| 10 💻 ⭐ | 07 Dec | [Frame buckling and imperfection sensitivity](10_Frame_Buckling_Imperfections/) | Python (NumPy, SciPy, Matplotlib) | DONE✅️ |
 
 ### Block 3: CFD & Fluid Numerics
 
@@ -92,6 +92,7 @@ Built before the series started.
 | [`-1_LatticeBoltzman_Solver`](-1_LatticeBoltzman_Solver/) | Interactive 2D wind tunnel in the browser: D2Q9 Lattice Boltzmann solver in NumPy, FastAPI WebSocket server, WebGL renderer. (A C++ rewrite is in progress). |
 | [`00_Kalman_Filters`](00_Kalman_Filters/) | Linear and extended Kalman filters (work in progress). |
 | [`-2_Cigeratte_Tip_CFD_Sim`](-2_Cigerrate_Tip_CFD_Sim)                                          | Simplified  Cigerrate  tip flume CFD simulation in OpenFOAM.                                                       |
+| [`-3_Newton_Raphson`](-3_Newton_Raphson/) | Newton–Raphson root finder in Python, tested on √2 (quadratic convergence in 4 steps). |
 
 ---
 

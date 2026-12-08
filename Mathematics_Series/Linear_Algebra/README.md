@@ -16,8 +16,8 @@
 - [x] 06. Column Space and Nullspace
 - [x] 07. Solving Ax = 0: Pivot Variables, Special Solutions
 - [x] 08. Solving Ax = b: Row Reduced Form R
-- [ ] 09. Independence, Basis, and Dimension
-- [ ] 10. The Four Fundamental Subspaces
+- [x] 09. Independence, Basis, and Dimension
+- [x] 10. The Four Fundamental Subspaces
 - [ ] 11. Matrix Spaces; Rank 1; Small World Graphs
 - [ ] 12. Graphs, Networks, Incidence Matrices
 - [ ] 13. Quiz 1 Review

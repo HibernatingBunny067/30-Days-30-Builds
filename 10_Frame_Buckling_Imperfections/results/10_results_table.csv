@@ -1,0 +1,10 @@
+case,code,hand,gap_pct
+"fixed-free column L=250 mm, 4 el: P_cr (kN)",62.0146,62.0126,0.003
+"fixed-free column L=500 mm, 4 el: P_cr (kN)",15.5036,15.5031,0.003
+"portal fixed bases, sway: K",1.2225,1.2222,0.026
+"portal fixed bases, non-sway: K",0.6445,0.6445,0.000
+"portal pinned bases, sway: K",2.4851,2.4843,0.033
+"portal pinned bases, non-sway: K",0.9042,0.9042,-0.000
+"crooked column Le/r=50, e0=Le/1000: first yield (kN)",68.9839,68.9839,0.000
+"crooked column Le/r=100, e0=Le/1000: first yield (kN)",45.1989,45.1989,0.000
+"crooked column Le/r=200, e0=Le/1000: first yield (kN)",14.1414,14.1414,0.000
